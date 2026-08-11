@@ -1,4 +1,4 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+﻿# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
 # dependencies
 node_modules/
@@ -31,7 +31,9 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -39,3 +41,31 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# ---- secrets: never commit ----
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+token.pickle
+client_secret*.json
+*service-account*.json
+*.pem
+*.key
+id_rsa*
+
+# ---- build + deps ----
+node_modules/
+.next/
+out/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.vercel
+*.tsbuildinfo
+.DS_Store
+
